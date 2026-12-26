@@ -165,3 +165,51 @@ GUARDIAN safety constraints must be enforced independently of ordinary allocatio
 **PARTIAL SUPPORT / USEFUL RESEARCH DIRECTION / NOT PROVEN SUPERIOR**
 
 The mechanism is worth further engineering tests. It is not yet ready to be adopted as SPACE's production resource manager.
+
+
+## 9. Ω-RD v0.4 — weighted utility vs max-min fairness
+
+**Date:** 2026-12-26  
+**Status:** SYNTHETIC COMPARISON / OPEN
+
+A second global allocation objective was tested against the weighted-utility LP:
+
+- **Weighted utility:** maximizes the sum of diminishing-return utility across eligible organ/resource pairs.
+- **Max-min fairness:** maximizes the minimum guaranteed fraction of demand satisfaction across eligible pairs, subject to the same resource capacities and protected GUARDIAN reserve.
+
+### Results
+
+| Scenario | Weighted-utility coverage | Max-min coverage | Max-min guaranteed floor |
+|---|---:|---:|---:|
+| GPU contention | 99.56% | 99.56% | 97.87% |
+| RAM/SSD saturation | 99.03% | 98.98% | 97.56% |
+| Network bottleneck | 92.27% | 81.01% | 43.58% |
+| GUARDIAN emergency | 96.91% | 96.30% | 89.61% |
+| GPU + RAM degradation | 95.14% | 89.10% | 68.75% |
+| Simultaneous multi-organ overload | 86.76% | 84.03% | 68.66% |
+
+### Interpretation
+
+The objectives are not interchangeable.
+
+- Under GPU contention and RAM/SSD saturation, both objectives produced nearly identical aggregate coverage.
+- Under a network bottleneck, weighted utility achieved higher total coverage, while max-min fairness guaranteed a minimum service floor of 43.58% across eligible organ/resource demands.
+- Under combined hardware degradation and simultaneous overload, weighted utility also achieved higher aggregate coverage, while max-min fairness protected the worst-served demand more explicitly.
+
+The result exposes a design choice for SPACE: maximize total useful work, protect the worst-served organ, or combine both with explicit safety constraints. A single scalar score hides this trade-off.
+
+### Proposed policy
+
+Use a constrained multi-objective scheduler rather than one unconstrained optimizer:
+
+1. Enforce hard safety/resource reservations for GUARDIAN.
+2. Enforce minimum service floors for critical organs and tasks.
+3. Optimize weighted useful work with the remaining capacity.
+4. Include deadlines, latency, compatibility and switching costs.
+5. Audit starvation and fairness over rolling time windows.
+
+No production policy is selected yet. The weights and floors must be justified by SPACE contracts and measured task criticality, not tuned only to improve this synthetic benchmark.
+
+### Status
+
+**TRADE-OFF IDENTIFIED / IMPLEMENTATION NOT SELECTED / HARDWARE VALIDATION REQUIRED**
