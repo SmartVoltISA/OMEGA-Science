@@ -100,3 +100,35 @@ The scheduler must not be allowed to create arbitrary communication paths around
 **PRELIMINARY SUPPORT IN A SYNTHETIC GRAPH MODEL / NOT PROVEN FOR SPACE / NOT PROVEN SUPERIOR TO ESTABLISHED NETWORKING APPROACHES**
 
 The result justifies a trace-driven engineering test, not production adoption.
+
+
+## 10. Sensitivity analysis — new-link capacity and reconfiguration cost
+
+A follow-up sweep varied:
+- new overlay-link capacity: 0.3, 0.5, 0.7, 1.0;
+- total reconfiguration penalty: 0.00, 0.03, 0.06, 0.10;
+- failed baseline edges: one and two;
+- 20 train/test workload seeds per parameter combination.
+
+The lagged controller selected links on the training trace; service was measured on a separate test trace. The reported mean gain is adaptive score minus fixed-topology score.
+
+### Summary of the sweep
+
+| Failed edges | New-link capacity | Penalty 0.00 | Penalty 0.03 | Penalty 0.06 | Penalty 0.10 |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0.3 | +0.174 | +0.144 | +0.114 | +0.074 |
+| 1 | 0.5 | +0.263 | +0.233 | +0.203 | +0.163 |
+| 1 | 0.7 | +0.336 | +0.306 | +0.276 | +0.236 |
+| 1 | 1.0 | +0.421 | +0.391 | +0.361 | +0.321 |
+| 2 | 0.3 | +0.272 | +0.242 | +0.212 | +0.172 |
+| 2 | 0.5 | +0.421 | +0.391 | +0.361 | +0.321 |
+| 2 | 0.7 | +0.528 | +0.498 | +0.468 | +0.428 |
+| 2 | 1.0 | +0.607 | +0.577 | +0.547 | +0.507 |
+
+Across this sweep, the adaptive policy retained positive mean gain even with low-capacity overlay links and the largest tested penalty. In the one-failure regime, the win rate across seeds ranged from 90% to 100%; in the two-failure regime it was 100% for all tested parameter combinations.
+
+### Interpretation and caution
+
+The qualitative result is not dependent on the single choice of overlay capacity 0.7 or penalty 0.03. However, all parameter values remain normalized modeling assumptions. The test does not measure actual link-creation cost, network routing overhead, or physical bandwidth. The sensitivity sweep supports robustness within this abstract model only.
+
+**Updated status:** PRELIMINARY SUPPORT IS ROBUST TO THE TESTED PARAMETER SWEEP / REAL-WORLD VALIDATION STILL REQUIRED.
