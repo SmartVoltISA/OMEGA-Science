@@ -1,0 +1,6 @@
+architecture,all_accuracy,clean_accuracy,fault_accuracy,permuted_factor_transfer
+Best individual organ,0.5044,0.5044,0.5044,
+Majority of local organ guesses,0.5037,0.5051,0.5023,
+Single-source central fusion,0.5439,0.5923,0.4960,
+Overlap-based flat integration,0.5470,0.5909,0.5035,0.5470
+Integration + independent verification,0.7136,0.7982,0.6296,0.7136
