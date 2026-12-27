@@ -81,7 +81,7 @@ The factor-permutation check is a structural invariance check for XOR, not a bro
 - `OMEGA-C-CROSS-ORGAN-COMPOSITIONAL-INFERENCE-v1.5-2026-12-27.md`
 - `OMEGA-C-v1.5-summary.csv`
 - `OMEGA-C-v1.5-verifier-sensitivity.csv`
-- `OMEGA-C-v1.5-all-episodes.csv`
+- Full episode-level data and figures are available as conversation artifacts; only the summary and verifier-sensitivity tables are committed in this revision.
 
 ## Conclusion
 
